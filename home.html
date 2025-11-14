@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h1>Learn English</h1>
+            <button class="category-btn" onclick="loadCategory('colors')">Colors</button>
+            <button class="category-btn" onclick="loadCategory('animals')">Animals</button>
+            <button class="category-btn" onclick="loadCategory('fruits')">Fruits</button>
+            <button class="category-btn" onclick="loadCategory('places')">Places</button>
+            <button class="category-btn" onclick="showScoresPage()">Review Scores</button>
+
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Home Screen -->
+            <div id="homeScreen" class="home-screen">
+                <h2>Welcome to English Learning!</h2>
+                <p>English flashcards to help your child learn. Choose a category from the left to start learning!</p>
+            </div>
+
+            <!-- Learning Screen -->
+            <div id="learningScreen" class="learning-screen hidden">
+                <div class="progress" id="progress"></div>
+                <div class="flashcard">
+                    <div class="flashcard-image">
+                        <img id="flashcardImage" src="" alt="">
+                    </div>
+                    <div class="flashcard-word">
+                        <div class="word-display" id="wordDisplay"></div>
+                        <button class="sound-btn" onclick="speakWord()">Hear the word</button>
+                    </div>
+                </div>
+                <div class="navigation">
+                    <button class="nav-btn" onclick="previousCard()" id="prevBtn">⬅Previous</button>
+                    <button class="test-btn" onclick="startTest()">Take Test</button>
+                    <button class="nav-btn" onclick="nextCard()" id="nextBtn">Next</button>
+                </div>
+            </div>
+
+            <!-- Test Screen -->
+            <div id="testScreen" class="test-screen hidden">
+                <div class="test-header">
+                    <h2 id="testTitle"></h2>
+                    <div class="progress" id="testProgress"></div>
+                </div>
+                <div id="testContent"></div>
+            </div>
+
+            <!-- Score Screen -->
+            <div id="scoreScreen" class="score-screen hidden">
+                <div class="score-emoji" id="scoreEmoji"></div>
+                <div class="score-display" id="scoreDisplay"></div>
+                <div class="score-message" id="scoreMessage"></div>
+                <div class="score-actions">
+                    <button class="action-btn retry-btn" onclick="startTest()">Try Again</button>
+                    <button class="action-btn back-btn" onclick="backToLearning()">Back to Learning</button>
+                </div>
+            </div>
+
+            <!-- Previous Scores Screen -->
+            <div id="scoresPage" class="scores-page hidden">
+                <h2>Previous Test Scores</h2>
+                <div id="scoresList"></div>
+
+                <button class="action-btn back-btn" onclick="backToHome()">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
